@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthFirst Clinic - Book Online</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">HealthFirst Clinic</div>
+        <div class="nav-links">
+            <a href="/">Voice Assistant</a>
+            <a href="/form" class="active">Book Online</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="hero">
+            <h1>Book Your Appointment Online</h1>
+            <p>Fill out the form below to schedule your visit</p>
+        </div>
+
+        <div class="form-container">
+            <h2>Appointment Booking Form</h2>
+
+            <form id="bookingForm">
+                <!-- Doctor Selection -->
+                <div class="form-group">
+                    <label for="doctorType">Select Specialist Type</label>
+                    <select id="doctorType" required>
+                        <option value="">-- Select Doctor Type --</option>
+                        <option value="Cardiologist">Cardiologist (Heart)</option>
+                        <option value="Dermatologist">Dermatologist (Skin)</option>
+                        <option value="Neurologist">Neurologist (Brain/Nerves)</option>
+                    </select>
+                </div>
+
+                <!-- Doctor Name (auto-populated) -->
+                <div class="form-group">
+                    <label for="doctorName">Doctor</label>
+                    <input type="text" id="doctorName" readonly placeholder="Select type above">
+                </div>
+
+                <!-- Date Selection -->
+                <div class="form-group">
+                    <label for="appointmentDate">Select Date</label>
+                    <input type="date" id="appointmentDate" required>
+                </div>
+
+                <!-- Available Slots -->
+                <div class="form-group" id="slotsSection" style="display: none;">
+                    <label>Available Time Slots</label>
+                    <div class="slots-container">
+                        <div id="slotsGrid" class="slots-grid"></div>
+                    </div>
+                    <input type="hidden" id="selectedTime">
+                </div>
+
+                <!-- Patient Name -->
+                <div class="form-group">
+                    <label for="patientName">Your Full Name</label>
+                    <input type="text" id="patientName" placeholder="Enter your full name" required>
+                </div>
+
+                <!-- Patient Email -->
+                <div class="form-group">
+                    <label for="patientEmail">Your Email</label>
+                    <input type="email" id="patientEmail" placeholder="Enter your email" required>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    Book Appointment
+                </button>
+            </form>
+
+            <!-- Message Display -->
+            <div id="message" class="message" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '';  // Same origin
+
+        // Doctor mapping
+        const doctorMap = {
+            'Cardiologist': 'Dr Smith',
+            'Dermatologist': 'Dr Patel',
+            'Neurologist': 'Dr Lee'
+        };
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('appointmentDate').setAttribute('min', today);
+
+        // Update doctor name when type is selected
+        document.getElementById('doctorType').addEventListener('change', function() {
+            const doctorName = doctorMap[this.value] || '';
+            document.getElementById('doctorName').value = doctorName;
+
+            // Clear slots when doctor changes
+            document.getElementById('slotsSection').style.display = 'none';
+            document.getElementById('slotsGrid').innerHTML = '';
+            document.getElementById('selectedTime').value = '';
+        });
+
+        // Fetch available slots when date is selected
+        document.getElementById('appointmentDate').addEventListener('change', async function() {
+            const date = this.value;
+            const doctorName = document.getElementById('doctorName').value;
+
+            if (!doctorName || !date) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/availability`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        doctor_name: doctorName,
+                        date: date
+                    })
+                });
+
+                const data = await response.json();
+
+                const slotsSection = document.getElementById('slotsSection');
+                const slotsGrid = document.getElementById('slotsGrid');
+                slotsGrid.innerHTML = '';
+
+                if (data.success && data.available_slots && data.available_slots.length > 0) {
+                    slotsSection.style.display = 'block';
+
+                    data.available_slots.forEach(slot => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'slot-btn';
+                        btn.textContent = slot.start_time;
+                        btn.dataset.time = slot.start_time;
+
+                        btn.addEventListener('click', function() {
+                            // Remove selected class from all
+                            document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+                            // Add to this one
+                            this.classList.add('selected');
+                            document.getElementById('selectedTime').value = this.dataset.time;
+                        });
+
+                        slotsGrid.appendChild(btn);
+                    });
+                } else {
+                    slotsSection.style.display = 'block';
+                    slotsGrid.innerHTML = '<p style="color: #666;">No available slots on this date. Please try another date.</p>';
+                }
+
+            } catch (error) {
+                console.error('Error fetching slots:', error);
+                showMessage('Error fetching available slots. Please try again.', 'error');
+            }
+        });
+
+        // Handle form submission
+        document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const doctorName = document.getElementById('doctorName').value;
+            const date = document.getElementById('appointmentDate').value;
+            const time = document.getElementById('selectedTime').value;
+            const patientName = document.getElementById('patientName').value;
+            const patientEmail = document.getElementById('patientEmail').value;
+
+            // Validation
+            if (!doctorName || !date || !time || !patientName || !patientEmail) {
+                showMessage('Please fill all fields and select a time slot.', 'error');
+                return;
+            }
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = 'Booking... <span class="spinner"></span>';
+
+            try {
+                const response = await fetch(`${API_BASE}/book`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        doctor_name: doctorName,
+                        date: date,
+                        start_time: time,
+                        patient_name: patientName,
+                        patient_email: patientEmail
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showMessage(`Appointment booked successfully! ${data.message}`, 'success');
+                    // Reset form
+                    document.getElementById('bookingForm').reset();
+                    document.getElementById('doctorName').value = '';
+                    document.getElementById('slotsSection').style.display = 'none';
+                    document.getElementById('slotsGrid').innerHTML = '';
+                } else {
+                    showMessage(data.message || 'Booking failed. Please try again.', 'error');
+                }
+
+            } catch (error) {
+                console.error('Error booking appointment:', error);
+                showMessage('Error booking appointment. Please try again.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Book Appointment';
+            }
+        });
+
+        function showMessage(text, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            messageDiv.style.display = 'block';
+
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

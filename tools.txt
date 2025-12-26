@@ -1,0 +1,151 @@
+# ElevenLabs Tool Configuration Guide
+
+## Tool Types
+
+1. **Webhook** - Calls your external API/server
+2. **Client** - Runs JavaScript in the user's browser
+3. **System** - Built-in ElevenLabs tools
+
+---
+
+# WEBHOOK TOOLS
+
+---
+
+## TOOL 1: get_doctors
+
+**Basic Settings:**
+- Name: `get_doctors`
+- Description: `Get list of available doctors and their specializations. Call this when the user wants to know what doctors are available.`
+- Type: Webhook
+- Method: GET
+- URL: `https://YOUR_NGROK_URL/doctors`
+
+**Properties:** None needed (leave empty or skip)
+
+---
+
+## TOOL 2: check_availability
+
+**Basic Settings:**
+- Name: `check_availability`
+- Description: `Check available appointment slots for a doctor on a specific date. Call this when the user wants to book an appointment or check when a doctor is free.`
+- Type: Webhook
+- Method: POST
+- URL: `https://YOUR_NGROK_URL/availability`
+
+**Properties (Add ALL of these):**
+
+| Property Name | Type | Required | Description |
+|---------------|------|----------|-------------|
+| `doctor_name` | string | No | The full name of the doctor including title, for example "Dr Smith" or "Dr Patel" or "Dr Lee". Extract this from what the user says. |
+| `doctor_type` | string | No | The medical specialty or type of doctor such as "Cardiologist" for heart doctor, "Dermatologist" for skin doctor, or "Neurologist" for brain and nerve doctor. |
+| `date` | string | **Yes** | The appointment date in YYYY-MM-DD format. Convert natural language dates like "tomorrow", "next Monday", or "December 20th" to this format. For example, if today is 2025-12-26 and user says "tomorrow", use "2025-12-27". |
+
+**IMPORTANT:** Each property MUST have a description! The description tells the AI how to extract that value from the conversation.
+
+---
+
+## TOOL 3: book_appointment
+
+**Basic Settings:**
+- Name: `book_appointment`
+- Description: `Book and confirm an appointment for a patient. Only call this AFTER you have collected and confirmed all details: doctor name, date, time, patient name, and patient email.`
+- Type: Webhook
+- Method: POST
+- URL: `https://YOUR_NGROK_URL/book`
+
+**Properties (Add ALL of these):**
+
+| Property Name | Type | Required | Description |
+|---------------|------|----------|-------------|
+| `doctor_name` | string | **Yes** | The full name of the doctor the patient wants to see, such as "Dr Smith", "Dr Patel", or "Dr Lee". |
+| `date` | string | **Yes** | The appointment date in YYYY-MM-DD format, for example "2025-12-27". |
+| `start_time` | string | **Yes** | The appointment start time in HH:MM 24-hour format. For example, "09:00" for 9 AM, "14:30" for 2:30 PM. Convert times like "10 AM" to "10:00" or "2 PM" to "14:00". |
+| `patient_name` | string | **Yes** | The full name of the patient booking the appointment. Ask the user for their name if not provided. |
+| `patient_email` | string | **Yes** | The email address of the patient where confirmation will be sent. Ask the user for their email if not provided. |
+
+---
+
+# CLIENT TOOLS
+
+---
+
+## TOOL 4: show_notification
+
+**Basic Settings:**
+- Name: `show_notification`
+- Description: `Display a visual notification message on the user's screen. Use this to show confirmations or important information visually.`
+- Type: Client
+
+**Properties:**
+
+| Property Name | Type | Required | Description |
+|---------------|------|----------|-------------|
+| `message` | string | **Yes** | The text message to display on the user's screen. Keep it short and clear, for example "Appointment Confirmed!" or "Booking Dr Smith for Monday 10 AM". |
+
+---
+
+## TOOL 5: get_current_time
+
+**Basic Settings:**
+- Name: `get_current_time`
+- Description: `Get the current local date and time from the user's browser. Use this if you need to know the current time or today's date.`
+- Type: Client
+
+**Properties:** None needed
+
+---
+
+# Step-by-Step: Adding check_availability Tool
+
+1. Click **Add Tool**
+2. Select **Webhook**
+3. Enter Name: `check_availability`
+4. Enter Description: `Check available appointment slots for a doctor on a specific date. Call this when the user wants to book an appointment or check when a doctor is free.`
+5. Set Method: `POST`
+6. Enter URL: `https://YOUR_NGROK_URL/availability`
+7. Click **Add Property** and add:
+
+   **Property 1:**
+   - Name: `doctor_name`
+   - Type: `string`
+   - Required: No (uncheck)
+   - Description: `The full name of the doctor including title, for example "Dr Smith" or "Dr Patel" or "Dr Lee". Extract this from what the user says.`
+
+   **Property 2:**
+   - Name: `doctor_type`
+   - Type: `string`
+   - Required: No (uncheck)
+   - Description: `The medical specialty or type of doctor such as "Cardiologist" for heart doctor, "Dermatologist" for skin doctor, or "Neurologist" for brain and nerve doctor.`
+
+   **Property 3:**
+   - Name: `date`
+   - Type: `string`
+   - Required: Yes (check)
+   - Description: `The appointment date in YYYY-MM-DD format. Convert natural language dates like "tomorrow", "next Monday", or "December 20th" to this format.`
+
+8. Click **Save**
+
+---
+
+# Common Errors & Fixes
+
+| Error | Fix |
+|-------|-----|
+| "Property description cannot be empty" | Every property MUST have a description filled in |
+| "Object must have at least one property" | Add at least one property with name, type, and description |
+| Tool not called by agent | Make description clear about WHEN to use the tool |
+| Wrong data extracted | Make property descriptions more specific |
+
+---
+
+# Summary Table
+
+| Tool | Type | Properties |
+|------|------|------------|
+| get_doctors | Webhook GET | None |
+| check_availability | Webhook POST | doctor_name, doctor_type, date |
+| book_appointment | Webhook POST | doctor_name, date, start_time, patient_name, patient_email |
+| show_notification | Client | message |
+| get_current_time | Client | None |

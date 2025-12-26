@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthFirst Clinic - Voice Assistant</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">HealthFirst Clinic</div>
+        <div class="nav-links">
+            <a href="/" class="active">Voice Assistant</a>
+            <a href="/form">Book Online</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="hero">
+            <h1>Book Appointments with AI Voice Assistant</h1>
+            <p>Talk to our AI assistant to schedule your appointment with ease</p>
+        </div>
+
+        <div class="widget-container">
+            <h2>Voice Booking Assistant</h2>
+            <p>Click the microphone button below to start a conversation with our AI receptionist</p>
+
+            <!-- ElevenLabs Widget - This is the correct way to embed -->
+            <elevenlabs-convai agent-id="agent_4501kdd32qdhesbbrjrp3fmp1xj8"></elevenlabs-convai>
+
+            <!-- Client Tool Display Area -->
+            <div id="clientToolDisplay" class="client-tool-display">
+                <h4>Client Tool Triggered!</h4>
+                <p id="clientToolMessage"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ElevenLabs Widget Script -->
+    <script src="https://elevenlabs.io/convai-widget/index.js" async type="text/javascript"></script>
+
+    <script>
+        // Client tools handler (for when using custom implementation)
+        // The widget handles the conversation, but you can listen for events
+
+        // Listen for custom events from the widget if needed
+        document.addEventListener('elevenlabs-convai:call', (event) => {
+            console.log('Call event:', event.detail);
+        });
+
+        document.addEventListener('elevenlabs-convai:message', (event) => {
+            console.log('Message event:', event.detail);
+        });
+    </script>
+</body>
+</html>

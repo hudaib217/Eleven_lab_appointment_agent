@@ -1,0 +1,108 @@
+# HealthFirst Medical Clinic - Knowledge Base
+
+## Clinic Information
+
+### Location
+HealthFirst Medical Clinic
+123 Medical Center Drive, Suite 100
+New York, NY 10001
+
+### Contact Information
+- Phone: (555) 123-4567
+- Email: info@healthfirstclinic.com
+- Website: www.healthfirstclinic.com
+
+### Operating Hours
+- Monday to Friday: 9:00 AM - 5:00 PM
+- Saturday: 10:00 AM - 2:00 PM (Limited services)
+- Sunday: Closed
+- Holidays: Closed
+
+---
+
+## Our Doctors
+
+### Dr. Smith - Cardiologist
+- **Specialty**: Heart and cardiovascular conditions
+- **Treats**: Heart disease, high blood pressure, chest pain, irregular heartbeat, heart murmurs
+- **Working Days**: Monday through Friday
+- **Hours**: 9:00 AM - 5:00 PM
+- **Appointment Duration**: 30 minutes
+
+### Dr. Patel - Dermatologist
+- **Specialty**: Skin conditions and cosmetic dermatology
+- **Treats**: Acne, eczema, psoriasis, skin cancer screening, moles, rashes, skin allergies
+- **Working Days**: Monday, Wednesday, Friday
+- **Hours**: 10:00 AM - 4:00 PM
+- **Appointment Duration**: 30 minutes
+
+### Dr. Lee - Neurologist
+- **Specialty**: Brain and nervous system disorders
+- **Treats**: Headaches, migraines, seizures, memory problems, nerve pain, numbness, dizziness
+- **Working Days**: Tuesday, Thursday
+- **Hours**: 9:00 AM - 3:00 PM
+- **Appointment Duration**: 30 minutes
+
+---
+
+## Appointment Policies
+
+### Booking
+- Appointments can be booked online, by phone, or through our virtual assistant
+- Same-day appointments available based on availability
+- New patients welcome
+
+### Cancellation Policy
+- Please cancel at least 24 hours in advance
+- Late cancellations may incur a $25 fee
+- No-shows may incur a $50 fee
+- To cancel, call (555) 123-4567
+
+### What to Bring
+- Valid photo ID
+- Insurance card (if applicable)
+- List of current medications
+- Any relevant medical records
+- Payment method for copay
+
+### Payment & Insurance
+- We accept most major insurance plans
+- Copay due at time of visit
+- Self-pay options available
+- We accept cash, credit cards, and HSA/FSA cards
+
+---
+
+## Frequently Asked Questions
+
+### Q: Do I need a referral?
+A: Referrals are not required but may be needed by your insurance. Check with your insurance provider.
+
+### Q: Is there parking available?
+A: Yes, free parking is available in the building garage. Enter from Main Street.
+
+### Q: Are telehealth appointments available?
+A: Yes, virtual appointments are available for follow-up visits. Ask when booking.
+
+### Q: What if I'm running late?
+A: Please call us if you'll be more than 10 minutes late. We may need to reschedule.
+
+### Q: Can I get prescription refills?
+A: For refills, please contact your pharmacy or call our office during business hours.
+
+### Q: Is the clinic wheelchair accessible?
+A: Yes, our facility is fully ADA compliant with wheelchair access and elevators.
+
+---
+
+## Emergency Information
+
+For medical emergencies, call 911 immediately.
+
+For urgent but non-emergency concerns:
+- Call our office during business hours: (555) 123-4567
+- After hours, our voicemail provides instructions for urgent care
+
+Nearby hospitals:
+- City General Hospital: (555) 999-1234
+- Memorial Medical Center: (555) 999-5678
